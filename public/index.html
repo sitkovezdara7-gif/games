@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎅 Секретный Санта</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-theme="dark">
+  <canvas id="snow-canvas"></canvas>
+
+  <header id="topbar" class="hidden">
+    <div class="logo">🎅 Секретный Санта</div>
+    <div class="user-info">
+      <button class="btn-avatar" id="topbar-avatar" onclick="openProfile()" title="Профиль">🎅</button>
+      <span id="topbar-name" class="topbar-name"></span>
+      <button class="btn-icon" id="theme-toggle" onclick="toggleTheme()" title="Тема">☀️</button>
+      <button class="btn-outline btn-small" onclick="logout()">Выйти</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="view-auth" class="view">
+      <div class="card auth-card">
+        <h1>🎄 Секретный Санта 🎁</h1>
+        <p class="subtitle">Организуйте обмен подарками с друзьями и коллегами</p>
+        <div id="login-box">
+          <h2>Вход</h2>
+          <form onsubmit="event.preventDefault(); login();">
+            <input type="email" id="login-email" placeholder="Email" required autocomplete="email">
+            <div class="password-wrap">
+              <input type="password" id="login-password" placeholder="Пароль" required autocomplete="current-password">
+              <button type="button" class="toggle-pass" onclick="togglePass('login-password')">👁️</button>
+            </div>
+            <button type="submit" class="btn-primary">Войти</button>
+          </form>
+          <p class="switch-link">Нет аккаунта? <a href="#" onclick="event.preventDefault(); toggleAuth('register');">Зарегистрироваться</a></p>
+        </div>
+        <div id="register-box" class="hidden">
+          <h2>Регистрация</h2>
+          <form onsubmit="event.preventDefault(); register();">
+            <input type="text" id="register-name" placeholder="Ваше имя" required autocomplete="name">
+            <input type="email" id="register-email" placeholder="Email" required autocomplete="email">
+            <div class="password-wrap">
+              <input type="password" id="register-password" placeholder="Пароль (мин. 6 символов)" required minlength="6" autocomplete="new-password">
+              <button type="button" class="toggle-pass" onclick="togglePass('register-password')">👁️</button>
+            </div>
+            <button type="submit" class="btn-primary">Создать аккаунт</button>
+          </form>
+          <p class="switch-link">Уже есть аккаунт? <a href="#" onclick="event.preventDefault(); toggleAuth('login');">Войти</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-dashboard" class="view hidden">
+      <div class="container">
+        <div class="dashboard-header">
+          <h1>Мои группы</h1>
+          <div class="actions">
+            <button class="btn-primary" onclick="openCreateGroup()">+ Создать</button>
+            <button class="btn-outline" onclick="openJoinGroup()">Присоединиться</button>
+          </div>
+        </div>
+        <div id="groups-list" class="groups-list"></div>
+      </div>
+    </section>
+
+    <section id="view-group" class="view hidden">
+      <div class="container">
+        <button class="btn-back" onclick="showDashboard()">← К группам</button>
+        <div id="group-content"></div>
+      </div>
+    </section>
+
+    <section id="view-assignment" class="view hidden">
+      <div class="container">
+        <button class="btn-back" onclick="backToGroup()">← К группе</button>
+        <div id="assignment-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
