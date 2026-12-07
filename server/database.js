@@ -1,7 +1,8 @@
 const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
-const db = new sqlite3.Database(path.join(__dirname, '..', 'data.db'));
+const dbPath = process.env.SQLITE_PATH || path.join(__dirname, '..', 'data.db');
+const db = new sqlite3.Database(dbPath);
 
 db.serialize(() => {
   db.run('PRAGMA foreign_keys = ON');
